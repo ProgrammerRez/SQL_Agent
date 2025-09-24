@@ -6,3 +6,4 @@ langgraph
 SQLAlchemy
 mysql-connector-python
 python-dotenv
+pymysql

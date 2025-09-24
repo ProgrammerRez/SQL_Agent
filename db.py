@@ -34,3 +34,13 @@ students = [
 
 cursor.executemany('INSERT INTO student VALUES(?,?,?,?)',students)
 
+connection.commit()
+print('Inserted Records')
+
+cursor.execute('SELECT * FROM student')
+data = cursor.fetchall()
+
+print(line for line in data)
+# close the connection
+connection.close()
+
