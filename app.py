@@ -73,7 +73,9 @@ with st.sidebar:
 
     options = ["llama-3.3-70b-versatile"]
     selected_model = st.selectbox("Select LLM Model", options=options, index=0)
-
+    
+    st.header('Agent Configuration', divider='rainbow')
+    reasoning = st.toggle('Agent Reasoning', help="Allows the Agent to Display it's Reasoning in the UI")
 # ---- Require API key ----
 if not groq_key:
     st.warning("⚠️ Please provide a valid API Key to continue")
@@ -265,10 +267,14 @@ with tab_chat:
         with st.chat_message("assistant"):
             with st.spinner("Thinking.....", show_time=True):
                 callback = StreamlitCallbackHandler(st.container())
+                if reasoning:
+                    result = st.session_state.agent.invoke(
+                        {"input": user_query}, config={"callbacks": [callback]}
+                    )
                 result = st.session_state.agent.invoke(
-                    {"input": user_query}, config={"callbacks": [callback]}
+                    {"input": user_query},
                 )
-
+            
                 answer = (
                     result["output"]
                     if isinstance(result, dict) and "output" in result
